@@ -9,7 +9,7 @@
     "check": "node --check server.js && node --check src/config/database.js && node --check src/controllers/petController.js && node --check src/controllers/authController.js && node --check src/controllers/adoptionController.js"
   },
   "engines": {
-    "node": ">=18"
+    "node": "22.x"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
@@ -30,7 +30,7 @@
   },
   "overrides": {
     "connect-sqlite3": {
-      "sqlite3": "6.0.1"
+      "sqlite3": "5.1.7"
     },
     "tar": "8.1.10"
   }
