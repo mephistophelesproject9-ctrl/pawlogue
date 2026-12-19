@@ -1,1 +1,28 @@
-<%- include('../partials/head', { title }) %><%- include('../partials/nav') %><%- include('../partials/flash') %><main class="container dashboard-page form-page"><a class="back-link" href="/dashboard/pets">← Back to pet profiles</a><div class="form-page-heading"><span class="eyebrow">SHELTER WORKSPACE</span><h1><%= pet ? 'Update a' : 'Add a new' %> <em>pet profile.</em></h1><p>Share the details that help a future family get to know this companion.</p></div><form class="pet-editor" action="<%= formAction %>" method="POST" enctype="multipart/form-data"><div class="editor-grid"><label>Pet name<input name="name" required maxlength="60" value="<%= pet ? pet.name : '' %>" placeholder="e.g. Luna"></label><label>Species<select name="species" required><% ['Dog','Cat','Rabbit','Bird','Other'].forEach(s => { %><option <%= pet && pet.species===s ? 'selected' : '' %>><%= s %></option><% }) %></select></label><label>Breed<input name="breed" value="<%= pet ? pet.breed : '' %>" placeholder="e.g. Domestic Shorthair"></label><label>Age<input name="age" required value="<%= pet ? pet.age : '' %>" placeholder="e.g. 1 year"></label><label>Gender<select name="gender" required><option value="">Choose gender</option><option <%= pet && pet.gender==='Female' ? 'selected' : '' %>>Female</option><option <%= pet && pet.gender==='Male' ? 'selected' : '' %>>Male</option></select></label><label>Size<select name="size"><% ['Small','Medium','Large'].forEach(s => { %><option <%= pet && pet.size===s ? 'selected' : (!pet && s==='Medium' ? 'selected' : '') %>><%= s %></option><% }) %></select></label><label class="full-field">Location<input name="location" required value="<%= pet ? pet.location : '' %>" placeholder="e.g. Maadi, Cairo"></label><label class="full-field">About this pet<textarea name="description" rows="5" required maxlength="1200" placeholder="Personality, health, training and the kind of home this pet needs..."><%= pet ? pet.description : '' %></textarea></label><label class="full-field">Upload a pet photo<input type="file" name="petImage" accept="image/png,image/jpeg,image/webp,image/gif"><small>Optional · JPG, PNG, WEBP or GIF · Maximum 5 MB</small></label><% if (pet) { %><label class="full-field">Or use an image URL<input name="imageUrl" type="url" value="<%= pet.image.startsWith('/uploads/') ? '' : pet.image %>" placeholder="https://..."></label><% } %></div><div class="editor-actions"><a class="btn btn-outline" href="/dashboard/pets">Cancel</a><button class="btn btn-primary" type="submit"><%= pet ? 'Save changes' : 'Create pet profile' %> <span>↗</span></button></div></form></main><%- include('../partials/footer') %>
+<%- include('../partials/head', { title }) %><%- include('../partials/nav') %><%- include('../partials/flash') %><main class="container dashboard-page form-page"><a class="back-link" href="/dashboard/pets">← Back to pet profiles</a><div class="form-page-heading"><span class="eyebrow">SHELTER WORKSPACE</span><h1><%= pet ? 'Update a' : 'Add a new' %> <em>pet profile.</em></h1><p>Share the details that help a future family get to know this companion.</p></div><form class="pet-editor" action="<%= formAction %>" method="POST" enctype="multipart/form-data"><div class="editor-grid"><label>Pet name<input name="name" required maxlength="60" value="<%= pet ? pet.name : '' %>" placeholder="e.g. Luna"></label><label>Species<select name="species" required><% ['Dog','Cat','Rabbit','Bird','Other'].forEach(s => { %><option <%= pet && pet.species===s ? 'selected' : '' %>><%= s %></option><% }) %></select></label><label>Breed<input name="breed" value="<%= pet ? pet.breed : '' %>" placeholder="e.g. Domestic Shorthair"></label><label>Age<input name="age" required value="<%= pet ? pet.age : '' %>" placeholder="e.g. 1 year"></label><label>Gender<select name="gender" required><option value="">Choose gender</option><option <%= pet && pet.gender==='Female' ? 'selected' : '' %>>Female</option><option <%= pet && pet.gender==='Male' ? 'selected' : '' %>>Male</option></select></label><label>Size<select name="size"><% ['Small','Medium','Large'].forEach(s => { %><option <%= pet && pet.size===s ? 'selected' : (!pet && s==='Medium' ? 'selected' : '') %>><%= s %></option><% }) %></select></label><label class="full-field">Location<input name="location" required value="<%= pet ? pet.location : '' %>" placeholder="e.g. Maadi, Cairo"></label><label class="full-field">About this pet<textarea name="description" rows="5" required maxlength="1200" placeholder="Personality, health, training and the kind of home this pet needs..."><%= pet ? pet.description : '' %></textarea></label><label class="full-field">Upload a pet photo<input type="file" name="petImage" accept="image/png,image/jpeg,image/webp,image/gif"><small>Optional · JPG, PNG, WEBP or GIF · Maximum 5 MB</small></label><% if (pet) { %><label class="full-field">Or use an image URL<input name="imageUrl" type="url" value="<%= pet.image.startsWith('/uploads/') ? '' : pet.image %>" placeholder="https://..."></label><% } %></div><div class="editor-actions"><a class="btn btn-outline" href="/dashboard/pets">Cancel</a><button class="btn btn-primary" type="submit"><%= pet ? 'Save changes' : 'Create pet profile' %> <span>↗</span></button></div>
+<div style="margin:20px 0">
+  <img id="petImagePreview"
+       alt="Pet image preview"
+       hidden
+       style="width:100%;max-width:350px;
+       height:240px;object-fit:cover;
+       border-radius:16px;">
+</div>
+<script>
+const petInput = document.querySelector(
+  'input[name="petImage"]'
+);
+const preview = document.getElementById(
+  'petImagePreview'
+);
+let previewUrl;
+petInput.addEventListener('change', function(){
+  if(previewUrl) URL.revokeObjectURL(previewUrl);
+  const file = this.files[0];
+  preview.hidden = !file;
+  if(file){
+    previewUrl = URL.createObjectURL(file);
+    preview.src = previewUrl;
+  }
+});
+</script>
+</form></main><%- include('../partials/footer') %>

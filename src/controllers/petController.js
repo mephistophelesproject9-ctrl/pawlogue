@@ -13,7 +13,7 @@ exports.newForm = (req, res) => res.render('dashboard/pet-form', { title: 'Add a
 exports.create = (req, res, next) => {
   try {
     const data = validatePet(req.body);
-    data.image = req.file ? `/uploads/${req.file.filename}` : (req.body.imageUrl || 'https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=900&auto=format&fit=crop&q=85');
+    data.image = req.file ? `/uploads/${req.file.filename}` : (req.body.imageUrl || '/images/pets/photo-1543466835-00a7907e9de1.jpg');
     data.created_by = req.user.id;
     Pet.create(data);
     req.session.flash = { type: 'success', message: 'Pet profile created successfully.' };
