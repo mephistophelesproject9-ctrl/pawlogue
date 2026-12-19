@@ -16,6 +16,12 @@ class Database {
     this.connection.pragma('foreign_keys = ON');
     this.initializeSchema();
     this.seedDemoData();
+    this.connection.prepare(
+      "UPDATE pets SET image = ? WHERE name = ? AND image = ?"
+    ).run('/images/pets/nala.jpg', 'Nala', '/images/pets/photo-1573865526739-10659fec78a5.jpg');
+    this.connection.prepare(
+      "UPDATE pets SET image = ? WHERE name = ? AND image = ?"
+    ).run('/images/pets/bella.jpg', 'Bella', '/images/pets/photo-1543466835-00a7907e9de1.jpg');
     Database.instance = this;
   }
 
@@ -67,7 +73,7 @@ class Database {
 
   seedDemoData() {
     const userCount = this.connection.prepare('SELECT COUNT(*) AS count FROM users').get().count;
-    if (userCount > 0) { this.ensureAdditionalPets(); return; }
+    if (userCount > 0) return;
     // Never create publicly known demo credentials on a fresh production database.
     if (process.env.SEED_DEMO_DATA !== 'true') return;
     const demoPassword = process.env.DEMO_PASSWORD;
@@ -106,8 +112,8 @@ class Database {
     const additions = [
       {name:'Simba',species:'Cat',breed:'Ginger Domestic Shorthair',age:'6 months',gender:'Male',size:'Small',location:'Heliopolis, Cairo',description:'A curious and affectionate kitten who enjoys gentle play, warm places to nap and patient introductions to new people.',image:'/images/pets/photo-1533738363-b7f9aef128ce.jpg',created_by:shelter.id},
       {name:'Rocky',species:'Dog',breed:'Siberian Husky Mix',age:'2 years',gender:'Male',size:'Large',location:'New Cairo',description:'An energetic, friendly dog who will thrive with an active family, daily exercise and positive-reinforcement training.',image:'/images/pets/photo-1518717758536-85ae29035b6d.jpg',created_by:shelter.id},
-      {name:'Nala',species:'Cat',breed:'Egyptian Mau Mix',age:'1 year',gender:'Female',size:'Small',location:'Nasr City, Cairo',description:'A gentle, observant cat who likes calm surroundings, interactive toys and a predictable daily routine.',image:'/images/pets/photo-1573865526739-10659fec78a5.jpg',created_by:shelter.id},
-      {name:'Bella',species:'Dog',breed:'Beagle Mix',age:'1 year',gender:'Female',size:'Medium',location:'Maadi, Cairo',description:'A cheerful companion who loves sniffing walks, games and spending time with people. She is looking for a caring home.',image:'/images/pets/photo-1543466835-00a7907e9de1.jpg',created_by:shelter.id}
+      {name:'Nala',species:'Cat',breed:'Egyptian Mau Mix',age:'1 year',gender:'Female',size:'Small',location:'Nasr City, Cairo',description:'A gentle, observant cat who likes calm surroundings, interactive toys and a predictable daily routine.',image:'/images/pets/nala.jpg',created_by:shelter.id},
+      {name:'Bella',species:'Dog',breed:'Beagle Mix',age:'1 year',gender:'Female',size:'Medium',location:'Maadi, Cairo',description:'A cheerful companion who loves sniffing walks, games and spending time with people. She is looking for a caring home.',image:'/images/pets/bella.jpg',created_by:shelter.id}
     ];
     const addIfMissing = this.connection.prepare('SELECT id FROM pets WHERE name = ? LIMIT 1');
     for (const pet of additions) {
