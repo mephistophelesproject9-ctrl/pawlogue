@@ -22,7 +22,8 @@
     "express-session": "^1.18.1",
     "helmet": "^8.0.0",
     "method-override": "^3.0.0",
-    "multer": "^2.5.0"
+    "multer": "^2.5.0",
+    "sqlite3": "^5.1.7"
   },
   "devDependencies": {
     "nodemon": "^3.1.11"
