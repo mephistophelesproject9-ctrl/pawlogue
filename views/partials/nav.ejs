@@ -1,0 +1,15 @@
+<header class="site-header"><div class="container nav-wrap">
+  <a class="brand" href="/"><span class="brand-mark">✦</span><span>pet<span class="brand-accent">haven</span><small>ADOPT · CARE · LOVE</small></span></a>
+  <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+  <nav class="main-nav" id="mainNav">
+    <a class="<%= currentPath === '/' ? 'active' : '' %>" href="/">Home</a>
+    <a class="<%= currentPath.startsWith('/pets') ? 'active' : '' %>" href="/pets">Find a pet</a>
+    <a class="<%= currentPath === '/about' ? 'active' : '' %>" href="/about">Our mission</a>
+    <% if (currentUser) { %>
+      <a href="/dashboard">Dashboard</a>
+      <form action="/logout" method="POST" class="nav-logout"><button class="btn btn-outline btn-small" type="submit">Sign out</button></form>
+    <% } else { %>
+      <a href="/login">Sign in</a><a class="btn btn-primary btn-small" href="/register">Join our community <span>↗</span></a>
+    <% } %>
+  </nav>
+</div></header>
