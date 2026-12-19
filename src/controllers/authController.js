@@ -15,7 +15,7 @@ exports.register = (req, res, next) => {
       if (err) return next(err);
       req.session.userId = user.id;
       req.session.flash = { type: 'success', message: `Welcome to the community, ${user.name}!` };
-      res.redirect('/dashboard');
+      res.redirect('/dashboard/requests');
     });
   } catch (err) { next(err); }
 };
@@ -30,7 +30,7 @@ exports.login = (req, res, next) => {
       if (err) return next(err);
       req.session.userId = user.id;
       req.session.flash = { type: 'success', message: `Welcome back, ${user.name}.` };
-      res.redirect('/dashboard');
+      res.redirect(user.role === 'adopter' ? '/dashboard/requests' : '/dashboard');
     });
   } catch (err) { next(err); }
 };
